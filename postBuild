@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+python -m amplpy.modules install couenne
+python -m amplpy.modules find couenne
+glpsol --version
