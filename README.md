@@ -252,7 +252,7 @@ Revisar la autorización para publicar los materiales de clase y los datos perso
 
 - Domínguez Pérez, L. J. (2026). *Optimización numérica: Unidad 3. Optimización con restricciones* [Material de clase].
 - `codigoparaconrestricciones.zip`, `EjerciciosCONrestricciones.txt` y `ProblemasCONrestricciones.txt`.
-- `optimizacion.ipynb` y `M5_Mas_modelos_con_restricciones_corregido(1).ipynb`, fuentes de los casos prácticos.
+- `optimizacion.ipynb` y `M5_Mas_modelos_con_restricciones_profesor.ipynb`, fuentes de los casos prácticos.
 
 **Fundamentos matemáticos:**
 
