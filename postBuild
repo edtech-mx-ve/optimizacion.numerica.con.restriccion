@@ -3,3 +3,45 @@ set -euo pipefail
 python -m amplpy.modules install couenne
 python -m amplpy.modules find couenne
 glpsol --version
+# Registrar el kernel del mismo entorno que ejecuta el notebook.
+python -m ipykernel install --sys-prefix --name python3 --display-name "Python 3 (ipykernel)"
+# Validar interfaz y kernel durante la construcción, antes de abrir Binder.
+python - <<'PY'
+from pathlib import Path
+from importlib.metadata import version
+import jupyterlab
+from jupyter_client import KernelManager
+
+def verificar_arranque() -> None:
+    """Verifica recursos de JupyterLab y ejecución real del kernel."""
+    static = Path(jupyterlab.__file__).resolve().parent / "static"
+    for patron in ("main.*.js", "jlab_core.*.js"):
+        archivos = [p for p in static.glob(patron) if p.is_file() and p.stat().st_size > 0]
+        if not archivos:
+            raise RuntimeError(f"Recurso JavaScript ausente: {patron}")
+    km = KernelManager(kernel_name="python3")
+    cliente = None
+    try:
+        km.start_kernel()
+        cliente = km.client()
+        cliente.start_channels()
+        cliente.wait_for_ready(timeout=60)
+        respuesta = cliente.execute_interactive(
+            "assert 2 + 2 == 4; print('Kernel Python operativo')", timeout=60
+        )
+        if respuesta["content"]["status"] != "ok":
+            raise RuntimeError("El kernel no ejecutó correctamente la prueba.")
+    finally:
+        try:
+            if cliente is not None:
+                cliente.stop_channels()
+        finally:
+            if km.has_kernel:
+                km.shutdown_kernel(now=True)
+    for nombre in ("jupyterlab", "notebook", "jupyter-server", "ipykernel"):
+        print(f"{nombre}: {version(nombre)}")
+    print("Preflight Binder: OK")
+
+if __name__ == "__main__":
+    verificar_arranque()
+PY
