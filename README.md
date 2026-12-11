@@ -8,10 +8,10 @@
 
 **Python · NumPy · SciPy · SymPy · Pyomo · OR-Tools · Couenne · GLPK · HiGHS · Google Colab · Jupyter / Binder**
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/edtech-mx-ve/optimizacion.numerica.con.restriccion/main?urlpath=lab/tree/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb)
-[![Abrir en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/edtech-mx-ve/optimizacion.numerica.con.restriccion/blob/main/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/edtech-mx-ve/optimizacion.numerica.con.restriccion/main?urlpath=lab/tree/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_9.ipynb)
+[![Abrir en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/edtech-mx-ve/optimizacion.numerica.con.restriccion/blob/main/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_9.ipynb)
 
-[Repositorio GitHub](https://github.com/edtech-mx-ve/optimizacion.numerica.con.restriccion) · [Notebook de la práctica](Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb)
+[Repositorio GitHub](https://github.com/edtech-mx-ve/optimizacion.numerica.con.restriccion) · [Notebook de la práctica](Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_9.ipynb)
 
 </div>
 
@@ -25,7 +25,7 @@ La práctica corresponde a la Unidad 3 del programa de Optimización. Su propós
 **Alumno:** Antonio Nicolás Toro González.  
 **Tutor:** Dr. Luis Julián Domínguez Pérez.  
 **Fecha:** diciembre de 2026.  
-**Versión del notebook:** V2.8.
+**Versión del notebook:** V2.9.
 
 Se desarrollan 22 ejercicios numerados, organizados en cinco bloques, con fundamentos teóricos, modelos matemáticos, métodos originales, implementación en Python, visualización, validación y conclusiones. El laboratorio permite experimentar con cuatro de los ejercicios.
 
@@ -82,14 +82,14 @@ Solo el ejercicio 10 modifica directamente una restricción del modelo desde el 
 
 | N.º | Ejercicio | Método | Restricción principal |
 |:---|:---|:---|:---|
-| 17 | Costo de combustible de un camión | Gradiente proyectado | 30–70 mph. |
+| 17 | Volumen máximo de una caja sin tapa | Derivación y optimización escalar acotada | 0 ≤ x ≤ 20 cm; lámina de 60 × 40 cm. |
 | 18 | Producción Cobb–Douglas | Multiplicadores de Lagrange | Presupuesto de 10.000 USD. |
 | 19 | Costos de transporte | Programación lineal HiGHS | Oferta y demanda balanceadas. |
 | 20 | Mezcla de cuatro componentes | Proyección afín QR | Dos igualdades de composición. |
 | 21 | Costo de generación eléctrica | KKT y bisección | Demanda de 900 MW y cotas de generación. |
 | 22 | Clasificación SVM | QP mediante SLSQP | Margen funcional mínimo de 1. |
 
-El caso 17 retoma el modelo del ejercicio 01. Por tanto, los 22 ejercicios numerados no representan 22 modelos matemáticos independientes.
+El caso 17 corresponde al problema 1 de `M5_Mas_modelos_con_restricciones_profesor.ipynb`. Los seis casos prácticos proceden de los problemas 1, 2, 4, 7, 8 y 9 de este notebook; no se repite el modelo del ejercicio 01.
 
 ## 3. Resultados de referencia
 
@@ -97,7 +97,7 @@ Los siguientes valores son referencias matemáticas y criterios de comprobación
 
 | Ejercicio | Solución o resultado esperado |
 |:---|:---|
-| 01 y 17 | Velocidad ≈ 50 mph; costo ≈ 15. |
+| 01 | Velocidad ≈ 50 mph; costo ≈ 15. |
 | 02 | Inversión de 30 USD; ganancia de 150 USD. |
 | 03 | Dimensiones (5, 5) m; área de 25 m². |
 | 04 | x = 3; f = 2. |
@@ -112,6 +112,7 @@ Los siguientes valores son referencias matemáticas y criterios de comprobación
 | 13 y 14 | (−1, −1); objetivo −2. |
 | 15 | Óptimos primal y dual de valor 9; brecha nula. |
 | 16 | (1, 0); objetivo −1. |
+| 17 | Corte ≈ 7,8475 cm; volumen máximo ≈ 8450,4472 cm³; ambas cotas inactivas. |
 | 18 | 40 horas-máquina y 120 horas de mano de obra; producción ≈ 773,273. |
 | 19 | Oferta y demanda satisfechas; costo óptimo 10.700. |
 | 20 | Composición ≈ (28,696; 22,391; 30,652; 18,261) %. |
@@ -124,7 +125,7 @@ Las soluciones aproximadas se evalúan con las tolerancias específicas del note
 
 **Planteamiento → función objetivo → restricciones → método numérico → implementación → factibilidad y optimalidad → visualización → conclusión.**
 
-La fundamentación teórica reúne 13 métodos, formulaciones y estrategias. El gradiente interviene directamente en el método principal de 13 de los 22 ejercicios (59,1 %), mediante gradiente proyectado, Lagrange, SLSQP, SQP y KKT con bisección.
+La fundamentación teórica reúne 14 métodos, formulaciones y estrategias. El gradiente interviene directamente en el método principal de 12 de los 22 ejercicios (54,5 %), mediante gradiente proyectado, Lagrange, SLSQP, SQP y KKT con bisección. El ejercicio 17 añade derivación analítica y optimización escalar acotada sin derivadas; se comparan las raíces factibles y los extremos del intervalo.
 
 | Método o estrategia | Biblioteca / función principal |
 |:---|:---|
@@ -140,6 +141,7 @@ La fundamentación teórica reúne 13 métodos, formulaciones y estrategias. El 
 | Programación lineal | SciPy: `linprog(method="highs")` |
 | Proyección afín | NumPy: `linalg.qr()`, `linalg.solve()` |
 | KKT y bisección | NumPy: `clip()`; `despacho_21()` (propia) |
+| Optimización escalar acotada | SciPy: `minimize_scalar(method="bounded")`; `resolver_17()`, `df_17()`, `candidatos_17()` (propias) |
 
 KKT es un conjunto de condiciones de optimalidad; SOC y QR son estrategias o herramientas numéricas; MILP y QP son clases de problemas. Couenne, CP-SAT, GLPK y HiGHS son solucionadores.
 
@@ -148,7 +150,7 @@ KKT es un conjunto de condiciones de optimalidad; SOC y QR son estrategias o her
 ```text
 optimizacion.numerica.con.restriccion/
 ├── README.md
-├── Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb
+├── Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_9.ipynb
 ├── requirements.txt
 ├── runtime.txt
 ├── apt.txt
@@ -158,7 +160,7 @@ optimizacion.numerica.con.restriccion/
 | Componente | Aplicación |
 |:---|:---|
 | NumPy | Cálculo numérico, proyección y álgebra lineal. |
-| SciPy | SLSQP, HiGHS, MILP y búsqueda de raíces. |
+| SciPy | SLSQP, HiGHS, MILP, optimización escalar acotada y búsqueda de raíces. |
 | SymPy | Derivación simbólica. |
 | pandas / Matplotlib | Tablas y visualización científica. |
 | Pyomo / Couenne | Optimización global no lineal. |
@@ -175,11 +177,11 @@ Se incorporan únicamente dos archivos adicionales respecto a la Unidad 2: `apt.
 
 ### 6.1. Binder
 
-Abrir [Ejecutar en Binder](https://mybinder.org/v2/gh/edtech-mx-ve/optimizacion.numerica.con.restriccion/main?urlpath=lab/tree/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb). Una vez disponible JupyterLab, seleccionar **Run → Run All Cells**. Las sesiones son temporales; descargar el notebook si se desean conservar los cambios.
+Abrir [Ejecutar en Binder](https://mybinder.org/v2/gh/edtech-mx-ve/optimizacion.numerica.con.restriccion/main?urlpath=lab/tree/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_9.ipynb). Una vez disponible JupyterLab, seleccionar **Run → Run All Cells**. Las sesiones son temporales; descargar el notebook si se desean conservar los cambios.
 
 ### 6.2. Google Colab
 
-Abrir [el notebook en Colab](https://colab.research.google.com/github/edtech-mx-ve/optimizacion.numerica.con.restriccion/blob/main/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb), utilizar CPU y seleccionar **Entorno de ejecución → Ejecutar todas**. Mantener:
+Abrir [el notebook en Colab](https://colab.research.google.com/github/edtech-mx-ve/optimizacion.numerica.con.restriccion/blob/main/Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_9.ipynb), utilizar CPU y seleccionar **Entorno de ejecución → Ejecutar todas**. Mantener:
 
 ```python
 instalar_dependencias = True
@@ -194,18 +196,18 @@ En PowerShell, desde la raíz del repositorio y con Python 3.11 instalado:
 
 ```powershell
 py -3.11 -m venv .venv
-.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
-.\\.venv\\Scripts\\python.exe -m amplpy.modules install couenne
-.\\.venv\\Scripts\\python.exe -m pip install jupyterlab
-.\\.venv\\Scripts\\python.exe -m pip check
-.\\.venv\\Scripts\\python.exe -m jupyterlab
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m amplpy.modules install couenne
+.\.venv\Scripts\python.exe -m pip install jupyterlab
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m jupyterlab
 ```
 
 Instalar también GLPK para Windows desde una distribución confiable y añadir el directorio de `glpsol.exe` al PATH antes de ejecutar el notebook. `apt.txt` y `postBuild` se aplican automáticamente en Binder, no en Windows. Comprobar la disponibilidad de los binarios en la plataforma local.
 
 ### 6.4. Verificación
 
-La V2.8 contiene 88 celdas, 29 de código, 22 ejercicios y 58 pruebas unitarias definidas. En modo estricto, el resultado esperado de la preparación es:
+La V2.9 contiene 88 celdas, 29 de código, 22 ejercicios y 58 pruebas unitarias definidas. En modo estricto, el resultado esperado de la preparación es:
 
 ```text
 Couenne: OPERATIVO
@@ -214,20 +216,23 @@ GLPK: OPERATIVO
 Modo: original obligatorio
 ```
 
-El notebook V2.8 se conserva sin modificaciones. No contiene resultados de ejecución guardados. El notebook V2.4 anterior registra 58 pruebas satisfactorias; esa evidencia no sustituye una nueva ejecución de V2.8. La construcción de Binder y la ejecución integral estricta de este paquete todavía no se han comprobado.
+El notebook V2.9 reemplaza el ejercicio 17 duplicado, conserva los otros 21 ejercicios y no contiene salidas guardadas. La V2.4 registra históricamente 58 pruebas satisfactorias, pero esa ejecución antecede al nuevo ejercicio 17. En una ejecución local de control de V2.9 (sin instalar dependencias y en modo alternativo explícito) se registraron 22 ejercicios, 57 pruebas satisfactorias, 0 fallos, 0 errores y 1 prueba omitida: la comprobación de los tres motores originales. La construcción de Binder y la ejecución integral estricta todavía no se han comprobado. El archivo entregado conserva el modo original obligatorio.
 
 ## 7. Publicación
 
 Repositorio público de destino: [https://github.com/edtech-mx-ve/optimizacion.numerica.con.restriccion](https://github.com/edtech-mx-ve/optimizacion.numerica.con.restriccion), rama `main`. Publicar los seis archivos en la raíz, conservando el nombre del notebook.
 
-Desde la carpeta del repositorio clonado:
+Desde la carpeta del repositorio clonado, después de extraer los seis archivos de la V2.9, retirar el notebook V2.8 si todavía está presente para evitar dos versiones publicadas:
 
 ```powershell
+if (Test-Path "Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb") {
+    git rm -- "Antonio_Toro_Unidad_3_Optimizacion_Numerica_Con_Restricciones_V2_8.ipynb"
+}
 git add .
 git add --chmod=+x postBuild
 git status
 git branch -M main
-git commit -m "Unidad 3 - Optimizacion numerica con restricciones"
+git commit -m "Unidad 3 V2.9 - Actualizar ejercicio 17 y README"
 git push -u origin main
 ```
 
@@ -238,7 +243,7 @@ Documentación: [Binder](https://mybinder.readthedocs.io/en/latest/) · [repo2do
 ## 8. Limitaciones y uso académico
 
 - Los métodos originales de los ejercicios 05, 06 y 07 requieren Couenne, CP-SAT y GLPK. El modo estricto impide su sustitución.
-- El ejercicio 17 retoma el 01; la variante entera del 12 y el dual del 15 son registros complementarios.
+- El ejercicio 17 supone plegado ideal de la lámina, sin espesor ni pérdidas de fabricación. La variante entera del 12 y el dual del 15 son registros complementarios.
 - El ejercicio 16 utiliza una aproximación de Hessiana identidad con finalidad didáctica.
 - En el ejercicio 20 la no negatividad se verifica para los datos del ejemplo, pero no se impone como restricción explícita de la proyección.
 - La SVM utiliza datos sintéticos y no demuestra capacidad predictiva fuera de muestra.
@@ -252,7 +257,7 @@ Revisar la autorización para publicar los materiales de clase y los datos perso
 
 - Domínguez Pérez, L. J. (2026). *Optimización numérica: Unidad 3. Optimización con restricciones* [Material de clase].
 - `codigoparaconrestricciones.zip`, `EjerciciosCONrestricciones.txt` y `ProblemasCONrestricciones.txt`.
-- `optimizacion.ipynb` y `M5_Mas_modelos_con_restricciones_corregido(1).ipynb`, fuentes de los casos prácticos.
+- `optimizacion.ipynb`, fuente de los ejercicios principales; `M5_Mas_modelos_con_restricciones_profesor.ipynb`, problemas 1, 2, 4, 7, 8 y 9, fuente del bloque V.
 
 **Fundamentos matemáticos:**
 
